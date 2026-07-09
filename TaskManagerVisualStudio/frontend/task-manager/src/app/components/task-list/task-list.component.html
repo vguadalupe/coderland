@@ -1,0 +1,36 @@
+<div class="card">
+  <h2>Task Manager</h2>
+
+  <form (ngSubmit)="addTask()">
+    <input
+      type="text"
+      name="title"
+      [(ngModel)]="title"
+      placeholder="New task"
+    />
+
+    <button type="submit">Add</button>
+  </form>
+
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p *ngIf="isLoading">Loading...</p>
+
+  <ul>
+    <li *ngFor="let task of tasks">
+      <span [style.text-decoration]="task.isCompleted ? 'line-through' : 'none'">
+        {{ task.title }}
+      </span>
+
+      <button
+        *ngIf="!task.isCompleted"
+        type="button"
+        (click)="completeTask(task)">
+        Complete
+      </button>
+
+      <button type="button" (click)="deleteTask(task)">
+        Delete
+      </button>
+    </li>
+  </ul>
+</div>
